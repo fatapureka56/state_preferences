@@ -126,7 +126,9 @@ class _UserProviderWrapperState extends State<UserProviderWrapper> {
   Future<void> _addFavorite(String value) async {
     final item = value.trim();
     if (item.isEmpty ||
-        _favorites.any((e) => e.toLowerCase() == item.toLowerCase())) return;
+        _favorites.any((e) => e.toLowerCase() == item.toLowerCase())) {
+      return;
+    }
     final next = [..._favorites, item];
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList('favorites', next);

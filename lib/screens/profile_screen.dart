@@ -167,11 +167,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       icon: Icons.email,
                       keyboardType: TextInputType.emailAddress,
                       validator: (value) {
-                        if (value == null || value.trim().isEmpty)
+                        if (value == null || value.trim().isEmpty) {
                           return 'Email tidak boleh kosong';
+                        }
                         if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
-                            .hasMatch(value.trim()))
+                            .hasMatch(value.trim())) {
                           return 'Format email tidak valid';
+                        }
                         return null;
                       },
                     ),
